@@ -35,3 +35,39 @@ const animation = () => {
 // starts the loop
 window.requestAnimationFrame(animation)
 
+//handle keyboard keys
+window.addEventListener("keydown", (event) => {
+  event.preventDefault()
+  switch (event.key) {
+    case "ArrowUp":
+      moveUp = true
+      break
+    case "ArrowRight":
+      moveRight = true
+      break
+    case "ArrowDown":
+      moveDown = true
+      break
+    case "ArrowLeft":
+      moveLeft
+      break
+  }
+})
+
+window.addEventListener("keyup", (event) => {
+  event.preventDefault()
+
+  switch (event.key) {
+    case "ArrowUp":
+      moveUp = false
+      break
+    case "ArrowDown":
+      moveDown = false
+      break
+    case "ArrowRight":
+      moveRight = false
+      break
+    case "ArrowLeft":
+      break
+  }
+})
