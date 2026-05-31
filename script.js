@@ -26,9 +26,24 @@ const animation = () => {
   //draw everything
   context.fillRect(x, y, 50, 50)
 
-  //update position
-
+//update position/ handle moving the object
+// x to move them left and right
+//move right
+if(moveRight){
   x += 2
+}
+//handle left arrow
+if(moveLeft){
+x -= 2
+}
+
+// use y to move up and down
+if(moveUp){
+  y -=2
+}
+if(moveDown){
+  y += 2
+}
   // animation loop/call the next frame
   window.requestAnimationFrame(animation)
 }
@@ -49,7 +64,7 @@ window.addEventListener("keydown", (event) => {
       moveDown = true
       break
     case "ArrowLeft":
-      moveLeft
+      moveLeft = true
       break
   }
 })
@@ -68,6 +83,8 @@ window.addEventListener("keyup", (event) => {
       moveRight = false
       break
     case "ArrowLeft":
+      moveLeft = false
       break
   }
+
 })
