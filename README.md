@@ -3,7 +3,26 @@
 Run and collect is a browser platformer game where a character runs and collects coins similar to the mario game ....
 <br/>
 
-### In progress....
+### In progress...
+  ### Current Objective
+  MVP: simple Playable platformer game
+
+### MVP Features
+- simple but playable game
+- gravity and collisions
+- platforms to jump on
+- simple game prototype
+
+### future features
+- Moving Camera
+- collecting coins
+- Ai Enemy/ obstacles
+- adding the sprites
+- deployed + compressed
+- Advanced JS (switching to class objects: constructor{})
+- multiple levels
+- multiple characters
 
 ### Resources
-[Canvas API](https://chriscourses.com/download)
+
+
