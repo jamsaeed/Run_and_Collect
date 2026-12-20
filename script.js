@@ -52,6 +52,11 @@ const animation = () => {
   }
 
   //collision
+  if ( y + 50 >= canvas.height){
+    //makes it bounce
+    VelocityY = - VelocityY
+  //  VelocityY -= VelocityY this makes it slowly dip down like a butter
+  }
 
 
   // animation loop/call the next frame
