@@ -19,9 +19,11 @@ let moveDown = false
 let moveLeft = false
 
 //Velocity + Gravity
+let gravity = 0.5
+let VelocityY = 0.6 //4 or 1
+let jumping = -10
+let onGround = false //checks if the player is on the ground or not!
 
-let gravity = 1
-let VelocityY = 0 //4 or 1
 //function handles moving
 const animation = () => {
   // handle clearing the screen
@@ -36,26 +38,72 @@ const animation = () => {
   if (moveLeft) {
     x -= 2
   }
-  if (moveUp) {
-    y -= 2
-  }
+  // if (moveUp) {
+  //   y -= 2
+  // }
   if (moveDown) {
     y += 2
   }
 
-  // Handles velocity + gravity
-  if (y > canvas.height) {
-    y -= VelocityY
-  } else {
+  //jumping
+jumping
+if (moveUp && onGround == true){
+  VelocityY = jumping
+  onGround = false
+console.log(moveUp);
+
+}
+  // Velocity + Gravity + collision
+
     VelocityY += gravity
     y += VelocityY
+
+// collision
+  if (y + 50 >= canvas.height && VelocityY > 0) {
+  y= canvas.height - 50
+  VelocityY = 0
+  onGround = true
+
   }
+
+  //else {
+
+  //}
+
+// if (moveUp == false && onGround == true){
+//  y = jumping
+//  y *= VelocityY
+// } else {
+//   y += gravity
+// }
+//jumping
+// if (moveUp && onGround == false){
+//   y = jumping
+// }
+  //collision
+  // if ( y + 50 >= canvas.height && VelocityY > 0 ){
+  //   y -= VelocityY
+  //   //makes it bounce
+  //   // VelocityY = - VelocityY
+  // //  VelocityY -= VelocityY this makes it slowly dip down like a butter
+  //  } //else {
+  // //   y += VelocityY
+  // //  }
+  //   VelocityY += VelocityY
+
+//console.log(VelocityY);
+
+
+  //   //y -= gravity // this makes it bounce upwards more
+  // }
+
 
   // animation loop/call the next frame
   window.requestAnimationFrame(animation)
 }
 // starts the loop
 window.requestAnimationFrame(animation)
+console.log(moveUp);
 
 //handle keyboard keys
 window.addEventListener("keydown", (event) => {
@@ -78,6 +126,8 @@ window.addEventListener("keydown", (event) => {
       moveLeft = true
       break
   }
+  console.log(event.code);
+
 })
 // add keyUp + combined with WASD keys
 window.addEventListener("keyup", (event) => {
