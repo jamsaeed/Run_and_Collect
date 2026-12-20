@@ -4,14 +4,13 @@ const context = canvas.getContext("2d")
 canvas.width = window.innerWidth
 canvas.height = window.innerHeight
 
-
 // the character/ square
 context.fillStyle = "pink"
-context.fillRect(100, 50, 40, 40)
+context.fillRect(0, 0, canvas.width, canvas.height)
 
 // game loop
 let x = 50 // handle the x
-let y = 400 // handle y
+let y = 500
 
 //keyboard input
 let moveUp = false
@@ -19,6 +18,11 @@ let moveRight = false
 let moveDown = false
 let moveLeft = false
 
+//Velocity + Gravity
+
+let gravity = 1
+let VelocityY = 0 //4 or 1
+//function handles moving
 const animation = () => {
   // handle clearing the screen
   context.clearRect(0, 0, canvas.width, canvas.height)
@@ -38,13 +42,20 @@ const animation = () => {
   if (moveDown) {
     y += 2
   }
+
+  // Handles velocity + gravity
+  if (y > canvas.height) {
+    y -= VelocityY
+  } else {
+    VelocityY += gravity
+    y += VelocityY
+  }
+
   // animation loop/call the next frame
   window.requestAnimationFrame(animation)
 }
 // starts the loop
 window.requestAnimationFrame(animation)
-
-
 
 //handle keyboard keys
 window.addEventListener("keydown", (event) => {
@@ -55,7 +66,7 @@ window.addEventListener("keydown", (event) => {
       moveUp = true
       break
     case "ArrowRight":
-      case "KeyD":
+    case "KeyD":
       moveRight = true
       break
     case "ArrowDown":
@@ -63,7 +74,7 @@ window.addEventListener("keydown", (event) => {
       moveDown = true
       break
     case "ArrowLeft":
-      case "KeyA":
+    case "KeyA":
       moveLeft = true
       break
   }
@@ -82,13 +93,12 @@ window.addEventListener("keyup", (event) => {
       moveDown = false
       break
     case "ArrowRight":
-      case "KeyD":
+    case "KeyD":
       moveRight = false
       break
     case "ArrowLeft":
-      case "KeyA":
+    case "KeyA":
       moveLeft = false
       break
   }
 })
-
