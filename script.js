@@ -4,8 +4,6 @@ const context = canvas.getContext("2d")
 canvas.width = window.innerWidth
 canvas.height = window.innerHeight
 
-// context.fillRect(x, y, width, height)
-
 // the character/ square
 context.fillStyle = "pink"
 context.fillRect(0, 0, canvas.width, canvas.height)
@@ -21,10 +19,8 @@ let moveDown = false
 let moveLeft = false
 
 //Velocity + Gravity
-
 let gravity = 0.5
 let VelocityY = 0 //4 or 1
-//let collision = 0
 
 //function handles moving
 const animation = () => {
@@ -34,17 +30,12 @@ const animation = () => {
   context.fillRect(x, y, 50, 50)
 
   //update position/ handle moving the object
-  // x to move them left and right
-  //move right
   if (moveRight) {
     x += 2
   }
-  //handle left arrow
   if (moveLeft) {
     x -= 2
   }
-
-  // use y to move up and down
   if (moveUp) {
     y -= 2
   }
@@ -52,12 +43,7 @@ const animation = () => {
     y += 2
   }
 
-  // Adding Velocity to the Y for first implementation here
-  //y+= velocityY => position
-  //y+= gravity => position
-  // VelocityY += gravity => velocity: increases falling speed
-
-  //y += VelocityY  moves the square according to that speed
+  // //Velocity + Gravity
   if (y > canvas.height) {
     y -= VelocityY
   } else {
@@ -66,7 +52,7 @@ const animation = () => {
   }
 
   //collision
-  
+
 
   // animation loop/call the next frame
   window.requestAnimationFrame(animation)
@@ -74,10 +60,7 @@ const animation = () => {
 // starts the loop
 window.requestAnimationFrame(animation)
 
-//ref:https://www.w3schools.com/js/js_events_keyboard.asp
-//Combined WASD and Arrow keys instead of e.key => event.code instead
 //handle keyboard keys
-//event.code identifies the physical key 'arrow up', 'w' where as event.key identifies the value key
 window.addEventListener("keydown", (event) => {
   event.preventDefault()
   switch (event.code) {
@@ -122,8 +105,3 @@ window.addEventListener("keyup", (event) => {
       break
   }
 })
-
-// working on gravity
-//Velocity and gravity
-
-//let bounce =
