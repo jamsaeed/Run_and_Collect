@@ -87,3 +87,46 @@ window.addEventListener("keyup", (event) => {
       break
   }
 })
+
+
+//WASD for WASD letter use event.code instead
+//ref:https://www.w3schools.com/js/js_events_keyboard.asp
+window.addEventListener("keydown", (event) => {
+  event.preventDefault()
+  switch (event.code) {
+    case "KeyW":
+      moveUp = true
+      break
+    case "d":
+      moveRight = true
+      break
+    case "s":
+      moveDown = true
+      break
+    case "a":
+      moveLeft = true
+      break
+  }
+})
+// add keyUp for control and
+window.addEventListener("keyup", (event) => {
+  event.preventDefault()
+
+  switch (event.key) {
+    case "KeyW":
+      moveUp = false
+      break
+    case "s":
+      moveDown = false
+      break
+    case "d":
+      moveRight = false
+      break
+    case "a":
+      moveLeft = false
+      break
+  }
+})
+
+// working on gravity
+//Velocity and gravity
