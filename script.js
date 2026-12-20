@@ -43,20 +43,32 @@ const animation = () => {
     y += 2
   }
 
-  // //Velocity + Gravity
-  if (y > canvas.height) {
+  // Velocity + Gravity + collison
+  if (y + 50 >= canvas.height && VelocityY > 0) {
     y -= VelocityY
+    VelocityY = - VelocityY
   } else {
     VelocityY += gravity
     y += VelocityY
   }
 
+
   //collision
-  if ( y + 50 >= canvas.height){
-    //makes it bounce
-    VelocityY = - VelocityY
-  //  VelocityY -= VelocityY this makes it slowly dip down like a butter
-  }
+  // if ( y + 50 >= canvas.height && VelocityY > 0 ){
+  //   y -= VelocityY
+  //   //makes it bounce
+  //   // VelocityY = - VelocityY
+  // //  VelocityY -= VelocityY this makes it slowly dip down like a butter
+  //  } //else {
+  // //   y += VelocityY
+  // //  }
+  //   VelocityY += VelocityY
+
+console.log(VelocityY);
+
+
+  //   //y -= gravity // this makes it bounce upwards more
+  // }
 
 
   // animation loop/call the next frame
