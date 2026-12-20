@@ -20,7 +20,9 @@ let moveLeft = false
 
 //Velocity + Gravity
 let gravity = 0.5
-let VelocityY = 0 //4 or 1
+let VelocityY = 0.6 //4 or 1
+let jumping = -10
+let onGround = false
 
 //function handles moving
 const animation = () => {
@@ -44,15 +46,21 @@ const animation = () => {
   }
 
   // Velocity + Gravity + collison
-  if (y + 50 >= canvas.height && VelocityY > 0) {
-    y -= VelocityY
-    VelocityY = - VelocityY
-  } else {
+
     VelocityY += gravity
     y += VelocityY
-  }
 
 
+  if (y + 50 >= canvas.height && VelocityY > 0) {
+  y= canvas.height - 50
+
+  } //else {
+
+  //}
+//jumping
+if (moveUp && onGround == false){
+  y = jumping
+}
   //collision
   // if ( y + 50 >= canvas.height && VelocityY > 0 ){
   //   y -= VelocityY
