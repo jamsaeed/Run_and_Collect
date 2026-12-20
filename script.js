@@ -20,6 +20,11 @@ let moveRight = false
 let moveDown = false
 let moveLeft = false
 
+//Velocity + Gravity
+
+let gravity = 0.5
+let VelocityY = 4
+//function handles moving
 const animation = () => {
   // handle clearing the screen
   context.clearRect(0, 0, canvas.width, canvas.height)
@@ -44,6 +49,19 @@ const animation = () => {
   if (moveDown) {
     y += 2
   }
+
+// Adding Velocity to the Y for first implementation here
+
+ if ( VelocityY > canvas.height){
+  y -= VelocityY
+ } else {
+  y += gravity
+}
+y += VelocityY
+
+
+
+
   // animation loop/call the next frame
   window.requestAnimationFrame(animation)
 }
@@ -63,7 +81,7 @@ window.addEventListener("keydown", (event) => {
       moveUp = true
       break
     case "ArrowRight":
-      case "KeyD":
+    case "KeyD":
       moveRight = true
       break
     case "ArrowDown":
@@ -71,7 +89,7 @@ window.addEventListener("keydown", (event) => {
       moveDown = true
       break
     case "ArrowLeft":
-      case "KeyA":
+    case "KeyA":
       moveLeft = true
       break
   }
@@ -90,16 +108,17 @@ window.addEventListener("keyup", (event) => {
       moveDown = false
       break
     case "ArrowRight":
-      case "KeyD":
+    case "KeyD":
       moveRight = false
       break
     case "ArrowLeft":
-      case "KeyA":
+    case "KeyA":
       moveLeft = false
       break
   }
 })
 
-
 // working on gravity
 //Velocity and gravity
+
+//let bounce =
