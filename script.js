@@ -97,36 +97,39 @@ window.addEventListener("keydown", (event) => {
     case "KeyW":
       moveUp = true
       break
-    case "d":
+    case "KeyD":
       moveRight = true
       break
-    case "s":
+    case "KeyS":
       moveDown = true
       break
-    case "a":
+    case "KeyA":
       moveLeft = true
       break
   }
+ 
 })
+
 // add keyUp for control and
 window.addEventListener("keyup", (event) => {
   event.preventDefault()
 
-  switch (event.key) {
+  switch (event.code) {
     case "KeyW":
       moveUp = false
       break
-    case "s":
+    case "KeyS":
       moveDown = false
       break
-    case "d":
+    case "KeyD":
       moveRight = false
       break
-    case "a":
+    case "KeyA":
       moveLeft = false
       break
   }
 })
 
+//for cleaner better reading code combine both switch cases for WASD and arrow but personally I would keep them seperate
 // working on gravity
 //Velocity and gravity
