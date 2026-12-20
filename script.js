@@ -22,8 +22,10 @@ let moveLeft = false
 
 //Velocity + Gravity
 
-let gravity = 1
+let gravity = 0.5
 let VelocityY = 0 //4 or 1
+//let collision = 0
+
 //function handles moving
 const animation = () => {
   // handle clearing the screen
@@ -50,30 +52,27 @@ const animation = () => {
     y += 2
   }
 
-// Adding Velocity to the Y for first implementation here
-//y+= velocityY => position
-//y+= gravity => position
-// VelocityY += gravity => velocity: increases falling speed
+  // Adding Velocity to the Y for first implementation here
+  //y+= velocityY => position
+  //y+= gravity => position
+  // VelocityY += gravity => velocity: increases falling speed
 
-//y += VelocityY  moves the square according to that speed
- if ( y > canvas.height){
-  y -= VelocityY
+  //y += VelocityY  moves the square according to that speed
+  if (y > canvas.height) {
+    y -= VelocityY
+  } else {
+    VelocityY += gravity
+    y += VelocityY
+  }
 
- } else {
-   VelocityY += gravity
-  y += VelocityY
-}
-
-
-
-
+  //collision
+  
 
   // animation loop/call the next frame
   window.requestAnimationFrame(animation)
 }
 // starts the loop
 window.requestAnimationFrame(animation)
-
 
 //ref:https://www.w3schools.com/js/js_events_keyboard.asp
 //Combined WASD and Arrow keys instead of e.key => event.code instead
