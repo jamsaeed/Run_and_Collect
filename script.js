@@ -86,6 +86,7 @@ window.addEventListener("keyup", (event) => {
       moveUp = false
       break
     case "ArrowDown":
+    case "KeyS":
       moveDown = false
       break
     case "ArrowRight":
