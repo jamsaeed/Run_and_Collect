@@ -50,86 +50,55 @@ const animation = () => {
 // starts the loop
 window.requestAnimationFrame(animation)
 
-//handle keyboard keys
-window.addEventListener("keydown", (event) => {
-  event.preventDefault()
-  switch (event.key) {
-    case "ArrowUp":
-      moveUp = true
-      break
-    case "ArrowRight":
-      moveRight = true
-      break
-    case "ArrowDown":
-      moveDown = true
-      break
-    case "ArrowLeft":
-      moveLeft = true
-      break
-  }
-})
-// add keyUp for control and
-window.addEventListener("keyup", (event) => {
-  event.preventDefault()
 
-  switch (event.key) {
-    case "ArrowUp":
-      moveUp = false
-      break
-    case "ArrowDown":
-      moveDown = false
-      break
-    case "ArrowRight":
-      moveRight = false
-      break
-    case "ArrowLeft":
-      moveLeft = false
-      break
-  }
-})
-
-
-//WASD for WASD letter use event.code instead
 //ref:https://www.w3schools.com/js/js_events_keyboard.asp
+//Combined WASD and Arrow keys instead of e.key => event.code instead
+//handle keyboard keys
+//event.code identifies the physical key 'arrow up', 'w' where as event.key identifies the value key
 window.addEventListener("keydown", (event) => {
   event.preventDefault()
   switch (event.code) {
+    case "ArrowUp":
     case "KeyW":
       moveUp = true
       break
-    case "KeyD":
+    case "ArrowRight":
+      case "KeyD":
       moveRight = true
       break
+    case "ArrowDown":
     case "KeyS":
       moveDown = true
       break
-    case "KeyA":
+    case "ArrowLeft":
+      case "KeyA":
       moveLeft = true
       break
   }
- 
 })
-
-// add keyUp for control and
+// add keyUp + combined with WASD keys
 window.addEventListener("keyup", (event) => {
   event.preventDefault()
 
   switch (event.code) {
+    case "ArrowUp":
     case "KeyW":
       moveUp = false
       break
-    case "KeyS":
+    case "ArrowDown":
       moveDown = false
       break
-    case "KeyD":
+    case "ArrowRight":
+      case "KeyD":
       moveRight = false
       break
-    case "KeyA":
+    case "ArrowLeft":
+      case "KeyA":
       moveLeft = false
       break
   }
 })
 
-//for cleaner better reading code combine both switch cases for WASD and arrow but personally I would keep them seperate
+
 // working on gravity
 //Velocity and gravity
