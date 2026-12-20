@@ -4,7 +4,6 @@ const context = canvas.getContext("2d")
 canvas.width = window.innerWidth
 canvas.height = window.innerHeight
 
-// context.fillRect(x, y, width, height)
 
 // the character/ square
 context.fillStyle = "pink"
@@ -12,7 +11,7 @@ context.fillRect(100, 50, 40, 40)
 
 // game loop
 let x = 50 // handle the x
-let y = 400
+let y = 400 // handle y
 
 //keyboard input
 let moveUp = false
@@ -27,17 +26,12 @@ const animation = () => {
   context.fillRect(x, y, 50, 50)
 
   //update position/ handle moving the object
-  // x to move them left and right
-  //move right
   if (moveRight) {
     x += 2
   }
-  //handle left arrow
   if (moveLeft) {
     x -= 2
   }
-
-  // use y to move up and down
   if (moveUp) {
     y -= 2
   }
@@ -51,10 +45,8 @@ const animation = () => {
 window.requestAnimationFrame(animation)
 
 
-//ref:https://www.w3schools.com/js/js_events_keyboard.asp
-//Combined WASD and Arrow keys instead of e.key => event.code instead
+
 //handle keyboard keys
-//event.code identifies the physical key 'arrow up', 'w' where as event.key identifies the value key
 window.addEventListener("keydown", (event) => {
   event.preventDefault()
   switch (event.code) {
@@ -100,6 +92,3 @@ window.addEventListener("keyup", (event) => {
   }
 })
 
-
-// working on gravity
-//Velocity and gravity
