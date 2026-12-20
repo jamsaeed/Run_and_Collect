@@ -12,7 +12,7 @@ context.fillRect(100, 50, 40, 40)
 
 // game loop
 let x = 50 // handle the x
-let y = 400
+let y = 500
 
 //keyboard input
 let moveUp = false
@@ -22,8 +22,8 @@ let moveLeft = false
 
 //Velocity + Gravity
 
-let gravity = 0.5
-let VelocityY = 4
+let gravity = 1
+let VelocityY = 0 //4 or 1
 //function handles moving
 const animation = () => {
   // handle clearing the screen
@@ -51,13 +51,19 @@ const animation = () => {
   }
 
 // Adding Velocity to the Y for first implementation here
+//y+= velocityY => position
+//y+= gravity => position
+// VelocityY += gravity => velocity: increases falling speed
 
- if ( VelocityY > canvas.height){
+//y += VelocityY  moves the square according to that speed
+ if ( y > canvas.height){
   y -= VelocityY
+
  } else {
-  y += gravity
+   VelocityY += gravity
+  y += VelocityY
 }
-y += VelocityY
+
 
 
 
