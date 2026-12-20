@@ -8,7 +8,7 @@ canvas.height = window.innerHeight
 
 // the character/ square
 context.fillStyle = "pink"
-context.fillRect(100, 50, 40, 40)
+context.fillRect(0, 0, canvas.width, canvas.height)
 
 // game loop
 let x = 50 // handle the x
