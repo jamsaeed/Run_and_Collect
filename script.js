@@ -8,7 +8,7 @@ canvas.height = window.innerHeight
 context.fillStyle = "pink"
 context.fillRect(0, 0, canvas.width, canvas.height)
 
-// game loop
+// game loop // player
 let x = 50
 let y = 500
 
@@ -114,4 +114,42 @@ window.addEventListener("keyup", (event) => {
 })
 
 // ref: https://www.educative.io/answers/how-to-make-a-simple-platformer-using-javascript
-//platforms 
+//platforms
+
+// number of platforms
+let num = 4
+
+let platforms = []
+
+// context.fillStyle = "rgb(92, 8, 85)"
+// context.fillRect(0, 0, canvas.width, canvas.height) // no need I already rendered the canvas
+
+// create the platform
+
+const platformLoop = () => {
+  for (let i = 0 ; i < num; i ++) {
+     platforms.push(
+  {
+    x: 100 * i,
+    y: 200 + (30 * i ),
+    width: 110,
+    height:15
+
+  })
+  }
+}
+platformLoop()
+console.log(platformLoop);
+
+
+//rendering the platform
+const renderPlat = () => {
+  context.fillStyle = "#rgb(92, 8, 85)"
+  context.fillRect(platforms[0].x, platforms[0].y , platforms[0].width, platforms[0].height)
+  context.fillRect(platforms[1].x, platforms[1].y , platforms[1].width, platforms[1].height)
+  context.fillRect(platforms[2].x, platforms[2].y , platforms[2].width, platforms[2].height)
+  context.fillRect(platforms[3].x, platforms[3].y , platforms[3].width, platforms[3].height)
+}
+renderPlat()
+console.log(renderPlat);
+
