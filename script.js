@@ -35,7 +35,7 @@ const animation = () => {
   // handle clearing the screen
   context.clearRect(0, 0, canvas.width, canvas.height)
   //draw everything / player
-  context.fillStyle = 'pink' // added the color pink here to sperate the platform and the color of being the same colours
+  context.fillStyle = 'pink' 
   context.fillRect(x, y, 50, 50)
 
   //update position/ handle moving the object
@@ -82,7 +82,7 @@ const platformLoop = () => {
 }
 platformLoop()
 
-  //rendering ? another try
+  //rendering platform
   const renderPlat = () => {
     for (let i = 0; i < platforms.length; i++) {
       let element = platforms[i]
@@ -93,7 +93,7 @@ platformLoop()
         element.x,
         element.y,
         element.width,
-        element.height /// element = is an object I am calling i the 123 with  the object and the x y which is why giving me an error element.x accesse that object's X coodinat
+        element.height
       )
     }
   }
@@ -151,38 +151,4 @@ window.addEventListener("keyup", (event) => {
   }
 })
 
-// ref: https://www.educative.io/answers/how-to-make-a-simple-platformer-using-javascript
-//platforms
 
-// context.fillStyle = "rgb(92, 8, 85)"
-// context.fillRect(0, 0, canvas.width, canvas.height) // no need I already rendered the canvas
-
-//rendering the platform  // DRY => DO NOT REPEAT
-// const renderPlat = () => {
-//   context.fillStyle = "rgb(92, 8, 85)"
-//   context.fillRect(
-//     platforms[0].x,
-//     platforms[0].y,
-//     platforms[0].width,
-//     platforms[0].height
-//   )
-//   context.fillRect(
-//     platforms[1].x,
-//     platforms[1].y,
-//     platforms[1].width,
-//     platforms[1].height
-//   )
-//   context.fillRect(
-//     platforms[2].x,
-//     platforms[2].y,
-//     platforms[2].width,
-//     platforms[2].height
-//   )
-//   context.fillRect(
-//     platforms[3].x,
-//     platforms[3].y,
-//     platforms[3].width,
-//     platforms[3].height
-//   )
-// }
-// renderPlat()
