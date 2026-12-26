@@ -66,7 +66,6 @@ const animation = () => {
 }
 // starts the loop
 window.requestAnimationFrame(animation)
-console.log(moveUp)
 
 //handle keyboard keys
 window.addEventListener("keydown", (event) => {
