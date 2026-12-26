@@ -29,19 +29,6 @@ let num = 4
 // the platform
 let platforms = []
 
-// create the platform
-const platformLoop = () => {
-  for (let i = 0; i < num; i++) {
-    platforms.push({
-      x: 100 * i,
-      y: 200 + 30 * i,
-      width: 110,
-      height: 15,
-    })
-    platforms.push((context.fillStyle = "rgb(92, 8, 85)")) // changed the players color instead ..!!?
-  }
-}
-platformLoop()
 
 //function handles moving
 const animation = () => {
@@ -80,10 +67,31 @@ const animation = () => {
     onGround = true
   }
 
+
+// create the platform
+const platformLoop = () => {
+  for (let i = 0; i < num; i++) {
+    platforms.push({
+      x: 100 * i,
+      y: 200 + 30 * i,
+      width: 110,
+      height: 15,
+    })
+  }
+}
+platformLoop()
+
   //rendering ? another try
   const renderPlat = () => {
     for (let i = 0; i < platforms.length; i++) {
       let element = platforms[i]
+      context.fillStyle = "rgb(92, 8, 85)"
+      context.fillRect(
+        element[i].x,
+        element[i].y,
+        element[i].width,
+        element[i].height
+      )
     }
   }
   renderPlat()
