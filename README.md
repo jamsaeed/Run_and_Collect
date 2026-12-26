@@ -8,10 +8,10 @@ Run and collect is a browser platformer game where a character runs and collects
   MVP: simple Playable platformer game
 
 ### MVP Features
-- simple but playable game
-- gravity and collisions
-- platforms to jump on
-- simple game prototype
+- || simple but playable game
+- |x| gravity and collisions
+- || platforms to jump on
+- || simple game prototype
 
 ### future features
 - Moving Camera
