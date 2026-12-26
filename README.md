@@ -31,5 +31,7 @@ Run and collect is a browser platformer game where a character runs and collects
 
 ###  A little Sneak Peek of the Game
 <div align="center">
-<video width="350" height="250" controls><source src="./assets//Videos/playableDemo.mp4" type="video/mp4"/></video>
+<video width="350" height="250" controls><source src="./assets//Videos/playableDemo.mp4" type="video/mp4"/>
+video doesnt support browser</video>
+
 </div>
