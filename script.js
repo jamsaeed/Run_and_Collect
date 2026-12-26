@@ -34,7 +34,8 @@ let platforms = []
 const animation = () => {
   // handle clearing the screen
   context.clearRect(0, 0, canvas.width, canvas.height)
-  //draw everything
+  //draw everything / player
+  context.fillStyle = 'pink' // added the color pink here to sperate the platform and the color of being the same colours
   context.fillRect(x, y, 50, 50)
 
   //update position/ handle moving the object
@@ -85,18 +86,21 @@ platformLoop()
   const renderPlat = () => {
     for (let i = 0; i < platforms.length; i++) {
       let element = platforms[i]
+
       context.fillStyle = "rgb(92, 8, 85)"
+
       context.fillRect(
         element.x,
         element.y,
         element.width,
-        element.height /// i = is an object I am calling i  the object and the x y which is why giving me an error
+        element.height /// element = is an object I am calling i the 123 with  the object and the x y which is why giving me an error element.x accesse that object's X coodinat
       )
     }
   }
-  renderPlat()
+
   // animation loop/call the next frame
   window.requestAnimationFrame(animation)
+  renderPlat()
 }
 // starts the loop
 window.requestAnimationFrame(animation)
