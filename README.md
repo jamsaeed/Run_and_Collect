@@ -28,8 +28,3 @@ Run and collect is a browser platformer game where a character runs and collects
 
 - [simple platformer game documentation (used as reference)](https://www.educative.io/answers/how-to-make-a-simple-platformer-using-javascript)
 
-
-###  A little Sneak Peek of the Game
-<div align="center">
-<video width="350" height="250" controls><source src="./assets//Videos/playableDemo.mp4" type="video/mp4"/></video>
-</div>
