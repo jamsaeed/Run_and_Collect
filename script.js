@@ -87,10 +87,10 @@ platformLoop()
       let element = platforms[i]
       context.fillStyle = "rgb(92, 8, 85)"
       context.fillRect(
-        element[i].x,
-        element[i].y,
-        element[i].width,
-        element[i].height
+        element.x,
+        element.y,
+        element.width,
+        element.height /// i = is an object I am calling i  the object and the x y which is why giving me an error
       )
     }
   }
