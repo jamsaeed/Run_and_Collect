@@ -112,3 +112,6 @@ window.addEventListener("keyup", (event) => {
       break
   }
 })
+
+// ref: https://www.educative.io/answers/how-to-make-a-simple-platformer-using-javascript
+//platforms 
