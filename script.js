@@ -35,7 +35,7 @@ const animation = () => {
   // handle clearing the screen
   context.clearRect(0, 0, canvas.width, canvas.height)
   //draw everything / player
-  context.fillStyle = 'pink' 
+  context.fillStyle = 'pink'
   context.fillRect(x, y, 50, 50)
 
   //update position/ handle moving the object
@@ -73,8 +73,8 @@ const animation = () => {
 const platformLoop = () => {
   for (let i = 0; i < num; i++) {
     platforms.push({
-      x: 100 * i,
-      y: 200 + 30 * i,
+      x: 150 * i,
+      y: 450 + 30 * i,
       width: 110,
       height: 15,
     })
