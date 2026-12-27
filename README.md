@@ -23,6 +23,13 @@ Run and collect is a browser platformer game where a character runs and collects
 - multiple levels
 - multiple characters
 
+### Little Sneak Peak
+<div align="center">
+
+![preview of the current game build](./assets/Videos/GamePreview.gif)
+
+</div>
+
 ### Resources
 -[Intro to Canvas API](https://www.w3schools.com/graphics/canvas_intro.asp)
 
@@ -31,4 +38,5 @@ Run and collect is a browser platformer game where a character runs and collects
 - [simple platformer game documentation (used as reference)](https://www.educative.io/answers/how-to-make-a-simple-platformer-using-javascript)
 
 - [Moving Shapes with Canvas API](https://www.kirupa.com/canvas/moving_shapes_canvas_keyboard.htm)
+- [converting to GIF/SVG](https://www.freeconvert.com/)
 
