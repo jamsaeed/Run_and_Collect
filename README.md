@@ -1,5 +1,6 @@
 # Run_&_Collect
 A cute girly 2D platformer game 
+
 Run and collect is a browser platformer game where a character runs and collects coins similar to the mario game ....
 <br/>
 
